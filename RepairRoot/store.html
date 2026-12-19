@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepairRoot Technology — Laptop Parts, RAM, SSD, Battery, Display &amp; Invoice Maker</title>
+  <meta name="description" content="Bangladesh's trusted laptop spare parts, RAM, NVMe SSD, battery, display, charger, business laptops &amp; servicing hub with built-in proforma/tax invoice generator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar (Bangladeshi E-Commerce Style) -->
+  <div class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span>Hotline / WhatsApp: <a href="tel:+8801901642999"><strong>+880 1901-642999</strong></a></span>
+        <span class="sep">|</span>
+        <span>Cash on Delivery All Over Bangladesh</span>
+        <span class="sep hide-sm">|</span>
+        <span class="hide-sm">Dhaka Showroom &amp; Service Lab</span>
+      </div>
+      <div class="topbar-right">
+        <a href="#services">Laptop Servicing</a>
+        <span class="sep">|</span>
+        <a href="#contact">Compatibility Check</a>
+        <span class="sep">|</span>
+        <button type="button" class="topbar-link-btn" id="openInvoiceTopBtn">Invoice Maker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header no-print" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="RepairRoot Technology Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="7" fill="#0F172A" stroke="#F97316" stroke-width="1.8"/>
+            <path d="M9 10h8.5a4 4 0 0 1 0 8H12.5v4.5H9V10zm3.5 3v2.3h4.8a1.15 1.15 0 1 0 0-2.3h-4.8z" fill="#FFFFFF"/>
+            <path d="M17.5 17.5 22.5 22.5H19l-3.6-3.8" fill="#F97316"/>
+            <circle cx="23.5" cy="9.5" r="2" fill="#10B981"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Repair<span class="brand-accent">Root</span></strong>
+          <small>Technology • Laptop Parts &amp; IT Hub</small>
+        </span>
+      </a>
+
+      <!-- Search Bar with Category Dropdown -->
+      <div class="header-search" role="search">
+        <select id="searchCategorySelect" aria-label="Search category">
+          <option value="All">All Categories</option>
+          <option value="Batteries">Laptop Battery</option>
+          <option value="Displays">Laptop Display</option>
+          <option value="RAM">Laptop RAM</option>
+          <option value="SSD">SSD &amp; Storage</option>
+          <option value="Laptops">Laptops</option>
+          <option value="Accessories">Keyboard, Charger &amp; Fan</option>
+        </select>
+        <input
+          type="search"
+          id="globalSearchInput"
+          placeholder="Search battery model, 40-pin display, DDR4 RAM, NVMe SSD..."
+          aria-label="Search products"
+          autocomplete="off"
+        />
+        <button type="button" class="search-submit-btn" id="searchBtn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button type="button" class="btn-invoice-nav" id="openInvoiceHeaderBtn" title="Create Printable Customer Invoice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Invoice Maker</span>
+        </button>
+
+        <button type="button" class="btn-cart" id="openCartBtn" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+          <span class="cart-total-mini" id="headerCartTotal">৳0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Category & Navigation Bar -->
+    <div class="nav-strip">
+      <div class="container nav-strip-inner">
+        <div class="browse-cats-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Browse All Categories</span>
+        </div>
+
+        <nav class="main-nav" aria-label="Store Navigation">
+          <a href="#catalog" data-nav-cat="Batteries">Laptop Battery</a>
+          <a href="#catalog" data-nav-cat="Displays">Laptop Display</a>
+          <a href="#catalog" data-nav-cat="RAM">Laptop RAM</a>
+          <a href="#catalog" data-nav-cat="SSD">NVMe / SATA SSD</a>
+          <a href="#catalog" data-nav-cat="Laptops">Business Laptops</a>
+          <a href="#catalog" data-nav-cat="Accessories">Keyboard &amp; Charger</a>
+          <a href="#services">Service Center</a>
+          <a href="#invoice-workspace" class="nav-highlight">Make Invoice</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Nav -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#catalog" data-nav-cat="All">All Products</a>
+      <a href="#catalog" data-nav-cat="Batteries">Laptop Battery</a>
+      <a href="#catalog" data-nav-cat="Displays">Laptop Display</a>
+      <a href="#catalog" data-nav-cat="RAM">Laptop RAM</a>
+      <a href="#catalog" data-nav-cat="SSD">SSD &amp; Storage</a>
+      <a href="#catalog" data-nav-cat="Laptops">Laptops</a>
+      <a href="#catalog" data-nav-cat="Accessories">Keyboard, Charger &amp; Fan</a>
+      <a href="#invoice-workspace">Invoice Maker</a>
+      <a href="#contact">Compatibility Check</a>
+    </div>
+  </header>
+
+  <main class="no-print">
+    <!-- Classic LaptopVai-Style Hero: Left Category Sidebar + Main Banner + Right Promo Stack -->
+    <section class="hero-store">
+      <div class="container hero-store-grid">
+        <!-- Left Category Sidebar -->
+        <aside class="cat-sidebar" aria-label="Product Categories">
+          <ul class="cat-sidebar-list">
+            <li><button type="button" data-sidebar-cat="Batteries"><span>Laptop Battery</span><span class="arrow">›</span></button></li>
+            <li><button type="button" data-sidebar-cat="Displays"><span>Laptop Display / Screen</span><span class="arrow">›</span></button></li>
+            <li><button type="button" data-sidebar-cat="RAM"><span>Laptop RAM (DDR3/4/5)</span><span class="arrow">›</span></button></li>
+            <li><button type="button" data-sidebar-cat="SSD"><span>NVMe &amp; SATA SSD</span><span class="arrow">›</span></button></li>
+            <li><button type="button" data-sidebar-cat="Laptops"><span>Used / Business Laptops</span><span class="arrow">›</span></button></li>
+            <li><button type="button" data-sidebar-cat="Accessories"><span>Laptop Keyboard</span><span class="arrow">›</span></button></li>
+            <li><button type="button" data-sidebar-cat="Accessories"><span>Adapter &amp; GaN Charger</span><span class="arrow">›</span></button></li>
+            <li><button type="button" data-sidebar-cat="Accessories"><span>Cooling Fan &amp; Thermal</span><span class="arrow">›</span></button></li>
+            <li><button type="button" data-sidebar-cat="All"><span>View All Spare Parts</span><span class="arrow">›</span></button></li>
+          </ul>
+        </aside>
+
+        <!-- Center Hero Banner -->
+        <div class="hero-banner">
+          <div class="hero-banner-content">
+            <span class="hero-badge">100% Genuine &amp; Tested Spare Parts</span>
+            <h1>All Laptop Spare Parts, Upgrades &amp; Service Under One Roof</h1>
+            <p>
+              OEM Laptop Batteries, 30/40-Pin IPS Displays, DDR4/DDR5 RAM, NVMe Gen4 SSDs, Business Laptops &amp; Chargers — fast nationwide Cash on Delivery with official warranty invoice.
+            </p>
+            <div class="hero-banner-actions">
+              <a href="#catalog" class="btn btn-primary">Shop Parts Now</a>
+              <a href="#invoice-workspace" class="btn btn-dark-outline">Create Customer Invoice</a>
+            </div>
+            <div class="hero-trust-row">
+              <span><strong>✓</strong> 6–12 Mo Replacement Warranty</span>
+              <span><strong>✓</strong> Same-Day Dhaka Delivery</span>
+              <span><strong>✓</strong> Free Model Verification</span>
+            </div>
+          </div>
+          <div class="hero-banner-visual">
+            <img src="assets/images/hero-hardware.jpg" alt="Laptop, SSD, RAM module, and replacement laptop battery" />
+          </div>
+        </div>
+
+        <!-- Right Quick Promo Cards -->
+        <div class="hero-side-promos">
+          <div class="side-promo-card accent-orange">
+            <span class="promo-tag">FAST ORDER</span>
+            <h3>Need Exact Part Match?</h3>
+            <p>Send your laptop model on WhatsApp or Part Desk — get exact pin/voltage confirmation.</p>
+            <a href="#contact" class="promo-link">Check Compatibility →</a>
+          </div>
+          <div class="side-promo-card accent-navy">
+            <span class="promo-tag">BILLING TOOL</span>
+            <h3>Instant Invoice Maker</h3>
+            <p>Generate &amp; print A4 customer bills with warranty, BDT total &amp; shop branding.</p>
+            <a href="#invoice-workspace" class="promo-link">Open Invoice Studio →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Highlights Bar -->
+    <section class="trust-strip">
+      <div class="container trust-strip-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🚚</div>
+          <div>
+            <strong>Nationwide COD</strong>
+            <span>Inside Dhaka 24h • Courier 48h</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🛡️</div>
+          <div>
+            <strong>Verified Warranty</strong>
+            <span>6 to 12 Months Replacement</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🔧</div>
+          <div>
+            <strong>Free Fitting Check</strong>
+            <span>Install at Service Lab or DIY Guide</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🧾</div>
+          <div>
+            <strong>Official Invoice</strong>
+            <span>Print-ready A4 PDF &amp; Warranty Bill</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Categories Strip -->
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Browse By Category</span>
+            <h2>Popular Laptop Parts &amp; Hardware</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="viewAllCatsBtn">View All 18 Products</button>
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+          <button type="button" class="category-card" data-category="Batteries">
+            <div class="cat-thumb"><img src="assets/images/prod-battery.svg" alt="Laptop Battery" loading="lazy" /></div>
+            <div class="cat-info">
+              <span class="cat-count" data-count-for="Batteries">3 SKUs</span>
+              <h3>Laptop Battery</h3>
+              <p>HP, Dell, Lenovo, Asus OEM Li-Ion</p>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-category="Displays">
+            <div class="cat-thumb"><img src="assets/images/prod-display.svg" alt="Laptop Display" loading="lazy" /></div>
+            <div class="cat-info">
+              <span class="cat-count" data-count-for="Displays">3 SKUs</span>
+              <h3>Laptop Display</h3>
+              <p>30-Pin / 40-Pin IPS FHD &amp; QHD+</p>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-category="RAM">
+            <div class="cat-thumb"><img src="assets/images/prod-ram.jpg" alt="Laptop RAM" loading="lazy" /></div>
+            <div class="cat-info">
+              <span class="cat-count" data-count-for="RAM">3 SKUs</span>
+              <h3>RAM &amp; Memory</h3>
+              <p>DDR4-3200 &amp; DDR5-5600 SO-DIMM</p>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-category="SSD">
+            <div class="cat-thumb"><img src="assets/images/prod-ssd.jpg" alt="NVMe SSD" loading="lazy" /></div>
+            <div class="cat-info">
+              <span class="cat-count" data-count-for="SSD">3 SKUs</span>
+              <h3>SSD &amp; Storage</h3>
+              <p>M.2 NVMe PCIe 4.0 &amp; 2.5" SATA</p>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-category="Laptops">
+            <div class="cat-thumb"><img src="assets/images/prod-laptop.svg" alt="Business Laptop" loading="lazy" /></div>
+            <div class="cat-info">
+              <span class="cat-count" data-count-for="Laptops">3 SKUs</span>
+              <h3>Business Laptops</h3>
+              <p>ThinkPad, Latitude &amp; EliteBook</p>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-category="Accessories">
+            <div class="cat-thumb"><img src="assets/images/prod-accessories.svg" alt="Chargers, Keyboards &amp; Fans" loading="lazy" /></div>
+            <div class="cat-info">
+              <span class="cat-count" data-count-for="Accessories">3 SKUs</span>
+              <h3>Charger, Keyboard &amp; Fan</h3>
+              <p>140W GaN, Backlit KB &amp; Cooling</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Product Catalog -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Best Deals &amp; Stock</span>
+            <h2>Featured Parts &amp; Hardware Catalog</h2>
+          </div>
+          <div class="catalog-results-meta" id="catalogMeta">Showing 18 of 18 products</div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="categoryFilterPills" role="tablist" aria-label="Filter by category">
+            <button type="button" class="filter-pill active" data-category="All">All Parts</button>
+            <button type="button" class="filter-pill" data-category="Batteries">Batteries</button>
+            <button type="button" class="filter-pill" data-category="Displays">Displays</button>
+            <button type="button" class="filter-pill" data-category="RAM">RAM</button>
+            <button type="button" class="filter-pill" data-category="SSD">SSD</button>
+            <button type="button" class="filter-pill" data-category="Laptops">Laptops</button>
+            <button type="button" class="filter-pill" data-category="Accessories">Charger / KB / Fan</button>
+          </div>
+
+          <div class="filter-controls">
+            <label class="select-wrap">
+              <span class="sr-only">Brand compatibility</span>
+              <select id="brandFilter">
+                <option value="All">All Brands</option>
+                <option value="HP">HP / EliteBook</option>
+                <option value="Dell">Dell / Latitude</option>
+                <option value="Lenovo">Lenovo / ThinkPad</option>
+                <option value="Universal">Universal / Multi-Brand</option>
+                <option value="Desktop">Desktop / Workstation</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span class="sr-only">Sort products</span>
+              <select id="sortFilter">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="discount-desc">Biggest Discount</option>
+              </select>
+            </label>
+
+            <label class="checkbox-toggle">
+              <input type="checkbox" id="inStockOnly" />
+              <span>In Stock</span>
+            </label>
+
+            <button type="button" class="btn-reset" id="resetFiltersBtn" hidden>Reset</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>No matching parts found</h3>
+          <p>Try clearing filters or send your laptop model number so our technician can match the exact part for you.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="clearEmptyBtn">Show All Products</button>
+            <a href="#contact" class="btn btn-secondary">Ask Parts Desk</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BUILT-IN INVOICE MAKER WORKSPACE (On-Page Studio + Print A4)
+         ============================================================ -->
+    <section class="invoice-section" id="invoice-workspace">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Billing &amp; Sales Studio</span>
+            <h2>Invoice &amp; Warranty Bill Maker</h2>
+          </div>
+          <div class="invoice-top-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="invLoadFromCartBtn">
+              Import Cart Items (<span id="invCartCountHint">0</span>)
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="invNewBtn">+ New Blank Invoice</button>
+            <button type="button" class="btn btn-excel btn-sm" id="invExportExcelBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="M8 13l4 5m0-5l-4 5"/>
+                <line x1="14" y1="15.5" x2="17" y2="15.5"/>
+              </svg>
+              Export Excel (.xlsx)
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="invPrintBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="invoice-studio-grid">
+          <!-- Left: Invoice Editor Controls -->
+          <div class="invoice-editor">
+            <div class="inv-card">
+              <div class="inv-card-head">
+                <h3>1. Shop / Company Details</h3>
+                <small>Auto-saved for future bills</small>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invShopName">Shop Name</label>
+                  <input type="text" id="invShopName" value="RepairRoot Technology" />
+                </div>
+                <div class="form-field">
+                  <label for="invShopPhone">Hotline / Phone</label>
+                  <input type="text" id="invShopPhone" value="+880 1901-642999" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invShopAddress">Shop Address</label>
+                  <input type="text" id="invShopAddress" value="Shop 875, Level 8, Multiplan Center, Elephant Road, Dhaka-1205" />
+                </div>
+                <div class="form-field">
+                  <label for="invShopEmail">Email / Website</label>
+                  <input type="text" id="invShopEmail" value="support@repairroot.com.bd" />
+                </div>
+              </div>
+            </div>
+
+            <div class="inv-card">
+              <div class="inv-card-head">
+                <h3>2. Invoice &amp; Customer Info</h3>
+              </div>
+              <div class="form-row three-col">
+                <div class="form-field">
+                  <label for="invNumber">Invoice No.</label>
+                  <input type="text" id="invNumber" />
+                </div>
+                <div class="form-field">
+                  <label for="invDate">Date</label>
+                  <input type="date" id="invDate" />
+                </div>
+                <div class="form-field">
+                  <label for="invStatus">Status</label>
+                  <select id="invStatus">
+                    <option value="PAID">PAID</option>
+                    <option value="CASH ON DELIVERY">CASH ON DELIVERY</option>
+                    <option value="PARTIAL">PARTIAL ADVANCE</option>
+                    <option value="UNPAID">UNPAID / DUE</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invCustName">Customer Name *</label>
+                  <input type="text" id="invCustName" placeholder="e.g. Md. Rakibul Hasan" />
+                </div>
+                <div class="form-field">
+                  <label for="invCustPhone">Customer Phone *</label>
+                  <input type="text" id="invCustPhone" placeholder="e.g. 017XX-XXXXXX" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invCustAddress">Customer Address</label>
+                  <input type="text" id="invCustAddress" placeholder="e.g. Mirpur-10, Dhaka" />
+                </div>
+                <div class="form-field">
+                  <label for="invDeviceModel">Laptop Model / Serial</label>
+                  <input type="text" id="invDeviceModel" placeholder="e.g. Dell Latitude 5420 / SN: 8XJ2..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="inv-card">
+              <div class="inv-card-head">
+                <h3>3. Add Products &amp; Service Items</h3>
+              </div>
+
+              <!-- Quick Pick from Catalog -->
+              <div class="quick-add-item-bar">
+                <select id="invCatalogPicker" aria-label="Pick product from catalog">
+                  <option value="">-- Quick Add Product from Store Catalog --</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" id="invAddSelectedBtn">+ Add Product</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="invAddCustomRowBtn">+ Custom / Service</button>
+              </div>
+
+              <!-- Editable Line Items -->
+              <div class="inv-lines-list" id="invLinesList">
+                <!-- Rendered dynamically -->
+              </div>
+
+              <!-- Adjustments & Payment -->
+              <div class="form-row three-col" style="margin-top: 0.9rem;">
+                <div class="form-field">
+                  <label for="invDiscount">Discount (৳)</label>
+                  <input type="number" id="invDiscount" min="0" step="10" value="0" />
+                </div>
+                <div class="form-field">
+                  <label for="invDelivery">Delivery Charge (৳)</label>
+                  <input type="number" id="invDelivery" min="0" step="10" value="60" />
+                </div>
+                <div class="form-field">
+                  <label for="invPaidAmount">Paid / Advance (৳)</label>
+                  <input type="number" id="invPaidAmount" min="0" step="10" value="0" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invPayMethod">Payment Method</label>
+                  <select id="invPayMethod">
+                    <option value="Cash">Cash</option>
+                    <option value="bKash">bKash</option>
+                    <option value="Nagad">Nagad</option>
+                    <option value="Bank / Card">Bank / Card</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="invNotes">Warranty Terms / Note</label>
+                  <input type="text" id="invNotes" value="Warranty void if burnt, liquid damaged, physically broken, or sticker removed." />
+                </div>
+              </div>
+
+              <div class="inv-save-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="invSaveHistoryBtn">Save to Invoice History</button>
+                <button type="button" class="btn btn-excel btn-sm" id="invExportAllExcelBtn" title="Export all saved invoices to Excel">Export All (Excel)</button>
+                <div class="saved-invoices-wrap">
+                  <select id="invHistorySelect" aria-label="Load saved invoice">
+                    <option value="">Load Saved Invoice (0)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Printable A4 Invoice Preview -->
+          <div class="invoice-preview-column">
+            <div class="invoice-paper" id="printableInvoice">
+              <!-- Populated live by js/invoice.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Laptop & Component Brands -->
+    <section class="brands-strip">
+      <div class="container">
+        <p class="brands-title">Genuine Compatible Parts Available For Major Laptop &amp; Component Brands</p>
+        <div class="brands-row">
+          <span>HP</span>
+          <span>DELL</span>
+          <span>LENOVO</span>
+          <span>ASUS</span>
+          <span>ACER</span>
+          <span>APPLE</span>
+          <span>SAMSUNG</span>
+          <span>CRUCIAL</span>
+          <span>KINGSTON</span>
+          <span>WD BLACK</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Center Section -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Dhaka Service Center &amp; Lab</span>
+            <h2>Professional Laptop Repair &amp; Upgrade Lab</h2>
+          </div>
+          <p class="section-desc">Walk in for same-day battery, display, keyboard, RAM &amp; SSD installation — or order nationwide with Cash on Delivery.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">🔋</div>
+            <h3>Battery &amp; Power Repair</h3>
+            <p>Original-grade Li-Ion replacement batteries with zero cycles, DC jack repair, and Type-C PD charging troubleshooting.</p>
+            <ul class="service-list">
+              <li>Free battery health &amp; wear diagnostics</li>
+              <li>6 to 12 months direct replacement warranty</li>
+              <li>Correct Wh &amp; voltage matching</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🖥️</div>
+            <h3>Display &amp; Hinge Fitting</h3>
+            <p>Dead-pixel-checked 30-pin and 40-pin FHD, IPS 144Hz, and QHD+ eDP screen replacements with clean bezel re-sealing.</p>
+            <ul class="service-list">
+              <li>Tested live before installation</li>
+              <li>Display cable / eDP ribbon replacement</li>
+              <li>Laptop hinge &amp; casing restoration</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⚡</div>
+            <h3>RAM, SSD &amp; Thermal Servicing</h3>
+            <p>Upgrade slow laptops with DDR4/DDR5 RAM, NVMe Gen4 SSDs, OS migration, and ultrasonic fan + PTM7950 cooling service.</p>
+            <ul class="service-list">
+              <li>Zero-data-loss OS &amp; file cloning</li>
+              <li>Dual-channel speed verification</li>
+              <li>Complete dust cleanup &amp; repaste</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Compatibility Check -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-kicker">Support &amp; Showroom</span>
+          <h2>Not Sure Which Part Fits Your Laptop?</h2>
+          <p>Share your laptop model name (example: <em>HP ProBook 450 G8</em> or <em>Lenovo IdeaPad 3 15ITL6</em>) and our technician will verify the exact battery code, display pin-out, or RAM speed.</p>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <strong>Showroom &amp; Service Center</strong>
+              <span>Shop 875, Level 8, Multiplan Center, Elephant Road, Dhaka-1205</span>
+              <small>Open Saturday – Thursday • 10:30 AM – 8:00 PM</small>
+            </div>
+            <div class="contact-item">
+              <strong>Hotline / WhatsApp / Support</strong>
+              <span>+880 1901-642999 • support@repairroot.com.bd</span>
+              <small>Same-day Dhaka rider dispatch • 48h Sundarban / Steadfast courier</small>
+            </div>
+          </div>
+        </div>
+
+        <form class="quote-form" id="quoteForm" novalidate>
+          <h3>Part Compatibility Check / Order Inquiry</h3>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="qName">Your Name *</label>
+              <input type="text" id="qName" required placeholder="Tanvir Ahmed" />
+            </div>
+            <div class="form-field">
+              <label for="qEmail">Phone or Email *</label>
+              <input type="text" id="qEmail" required placeholder="017XX-XXXXXX or email" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="qType">Request Type</label>
+              <select id="qType">
+                <option value="Compatibility Check">Check Part Compatibility</option>
+                <option value="Cash on Delivery Order">Cash on Delivery Order</option>
+                <option value="Bulk / Shop Wholesale">Dealer / Bulk Wholesale</option>
+                <option value="Servicing Appointment">Book Laptop Servicing</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="qCategory">Part Needed</label>
+              <select id="qCategory">
+                <option value="Batteries">Laptop Battery</option>
+                <option value="Displays">Laptop Display</option>
+                <option value="RAM">RAM Memory</option>
+                <option value="SSD">NVMe / SATA SSD</option>
+                <option value="Laptops">Business Laptop</option>
+                <option value="Accessories">Keyboard / Charger / Fan</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="qDetails">Laptop Model / Part Number / Delivery District *</label>
+            <textarea id="qDetails" rows="3" required placeholder="Example: Dell Inspiron 15 3511 — need 15.6 FHD 30-pin display + 8GB DDR4-3200 RAM, delivery to Uttara, Dhaka."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Compatibility Request</button>
+          <div class="form-feedback" id="quoteFormFeedback" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-text">
+          <strong>Repair<span class="brand-accent">Root</span> Technology</strong>
+          <small>Genuine Laptop Parts &amp; IT Store Bangladesh</small>
+        </div>
+        <p>Specialized online shop and repair lab for OEM laptop batteries, IPS/FHD displays, RAM, NVMe SSDs, keyboards, chargers, and business laptops.</p>
+      </div>
+      <div>
+        <h4>Product Categories</h4>
+        <ul>
+          <li><a href="#catalog" data-footer-cat="Batteries">Laptop Batteries</a></li>
+          <li><a href="#catalog" data-footer-cat="Displays">Laptop Displays</a></li>
+          <li><a href="#catalog" data-footer-cat="RAM">Laptop &amp; Desktop RAM</a></li>
+          <li><a href="#catalog" data-footer-cat="SSD">NVMe &amp; SATA SSDs</a></li>
+          <li><a href="#catalog" data-footer-cat="Laptops">Business Laptops</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tools &amp; Services</h4>
+        <ul>
+          <li><a href="#invoice-workspace">Invoice &amp; Warranty Maker</a></li>
+          <li><a href="#services">Dhaka Service Center</a></li>
+          <li><a href="#contact">Free Model Verification</a></li>
+          <li><a href="#contact">Dealer Bulk Supply</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Store Hours</h4>
+        <ul class="footer-meta">
+          <li>Sat – Thu: 10:30 AM – 8:00 PM</li>
+          <li>Friday: Weekly Closed</li>
+          <li>Hotline: +880 1901-642999</li>
+          <li>COD Delivery All Over Bangladesh</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span id="footerYear">2026</span> RepairRoot Technology. All rights reserved.</span>
+      <span>Battery • Display • RAM • SSD • Laptops • Invoice Maker</span>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop no-print" id="productModalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close specifications">✕</button>
+      <div class="modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop no-print" id="cartDrawerBackdrop" hidden>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+      <div class="drawer-header">
+        <div>
+          <h2 id="cartDrawerTitle">Shopping Cart</h2>
+          <span class="drawer-sub" id="drawerItemCount">0 items</span>
+        </div>
+        <button type="button" class="modal-close" id="closeCartBtn" aria-label="Close cart">✕</button>
+      </div>
+      <div class="drawer-content" id="cartItemsContainer"></div>
+      <div class="drawer-footer" id="cartFooter"></div>
+    </aside>
+  </div>
+
+  <!-- Print-Only Container Mirrors #printableInvoice cleanly -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/excel-export.js"></script>
+  <script src="js/invoice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

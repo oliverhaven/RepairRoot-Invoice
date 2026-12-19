@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="160" y1="70" x2="480" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="100" y1="280" x2="540" y2="355" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="440" fill="url(#bg)"/>
+  <ellipse cx="320" cy="366" rx="220" ry="18" fill="#94A3B8" opacity="0.28"/>
+  <g filter="url(#shadow)">
+    <!-- Lid / Display bezel -->
+    <rect x="148" y="62" width="344" height="222" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+    <circle cx="320" cy="72" r="2.5" fill="#475569"/>
+    <!-- Screen -->
+    <rect x="160" y="80" width="320" height="192" rx="4" fill="url(#screenGrad)"/>
+    <!-- Crisp UI graphic on screen -->
+    <circle cx="400" cy="145" r="70" fill="#38BDF8" opacity="0.16"/>
+    <circle cx="240" cy="215" r="55" fill="#6366F1" opacity="0.18"/>
+    <rect x="184" y="106" width="142" height="14" rx="4" fill="#F8FAFC" opacity="0.9"/>
+    <rect x="184" y="130" width="96" height="8" rx="4" fill="#93C5FD" opacity="0.75"/>
+    <rect x="184" y="156" width="120" height="72" rx="6" fill="#0F172A" opacity="0.45" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <rect x="316" y="156" width="140" height="32" rx="6" fill="#0F172A" opacity="0.45"/>
+    <rect x="316" y="196" width="140" height="32" rx="6" fill="#0F172A" opacity="0.45"/>
+    <!-- Hinge -->
+    <rect x="200" y="280" width="240" height="7" rx="2" fill="#334155"/>
+    <!-- Keyboard deck (angled perspective) -->
+    <path d="M148 286 L492 286 L548 346 L92 346 Z" fill="url(#chassis)" stroke="#334155" stroke-width="1.5"/>
+    <!-- Keyboard recess -->
+    <path d="M174 294 L466 294 L492 324 L148 324 Z" fill="#020617" opacity="0.75"/>
+    <!-- Key rows -->
+    <line x1="170" y1="302" x2="470" y2="302" stroke="#334155" stroke-width="3" stroke-dasharray="14 4"/>
+    <line x1="164" y1="310" x2="476" y2="310" stroke="#334155" stroke-width="3" stroke-dasharray="16 4"/>
+    <line x1="158" y1="318" x2="482" y2="318" stroke="#334155" stroke-width="3" stroke-dasharray="18 4"/>
+    <!-- Trackpad -->
+    <path d="M276 329 L364 329 L372 341 L268 341 Z" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <!-- Front lip -->
+    <path d="M92 346 L548 346 L542 356 Q320 360 98 356 Z" fill="#020617"/>
+    <rect x="296" y="347" width="48" height="3" rx="1.5" fill="#475569"/>
+  </g>
+</svg>

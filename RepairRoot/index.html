@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepairRoot Technology — Invoice Maker, Print &amp; Excel Export</title>
+  <meta name="description" content="RepairRoot Technology — Fast, printable A4 invoice &amp; warranty bill maker with offline Excel (.xlsx) export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Clean Dedicated Header -->
+  <header class="site-header no-print" id="top">
+    <div class="container header-inner" style="grid-template-columns: auto 1fr auto;">
+      <a href="#top" class="brand" aria-label="RepairRoot Technology Invoice Maker">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="7" fill="#0F172A" stroke="#F97316" stroke-width="1.8"/>
+            <path d="M9 10h8.5a4 4 0 0 1 0 8H12.5v4.5H9V10zm3.5 3v2.3h4.8a1.15 1.15 0 1 0 0-2.3h-4.8z" fill="#FFFFFF"/>
+            <path d="M17.5 17.5 22.5 22.5H19l-3.6-3.8" fill="#F97316"/>
+            <circle cx="23.5" cy="9.5" r="2" fill="#10B981"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Repair<span class="brand-accent">Root</span> Technology</strong>
+          <small>Invoice &amp; Warranty Bill Studio</small>
+        </span>
+      </a>
+
+      <div></div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="invNewTopBtn">+ New Invoice</button>
+        <button type="button" class="btn btn-excel btn-sm" id="invExportExcelTopBtn">Export Excel (.xlsx)</button>
+        <button type="button" class="btn btn-primary btn-sm" id="invPrintTopBtn">Print / Save PDF</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="changePassBtn" title="Change password on this browser">Password</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lockNowBtn" title="Lock screen">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dedicated Invoice Maker Workspace -->
+    <section class="invoice-section" id="invoice-workspace" style="padding-top: 1.75rem; min-height: calc(100vh - 130px);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Billing &amp; Sales Studio</span>
+            <h2>Invoice &amp; Warranty Bill Maker</h2>
+          </div>
+          <div class="invoice-top-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="invNewBtn">+ New Blank Invoice</button>
+            <button type="button" class="btn btn-excel btn-sm" id="invExportExcelBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="M8 13l4 5m0-5l-4 5"/>
+                <line x1="14" y1="15.5" x2="17" y2="15.5"/>
+              </svg>
+              Export Excel (.xlsx)
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="invPrintBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="invoice-studio-grid">
+          <!-- Left: Invoice Editor Controls -->
+          <div class="invoice-editor">
+            <div class="inv-card">
+              <div class="inv-card-head">
+                <h3>1. Shop / Company Details</h3>
+                <small>Auto-saved for future bills</small>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invShopName">Shop Name</label>
+                  <input type="text" id="invShopName" value="RepairRoot Technology" />
+                </div>
+                <div class="form-field">
+                  <label for="invShopPhone">Hotline / Phone</label>
+                  <input type="text" id="invShopPhone" value="+880 1901-642999" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invShopAddress">Shop Address</label>
+                  <input type="text" id="invShopAddress" value="Shop 875, Level 8, Multiplan Center, Elephant Road, Dhaka-1205" />
+                </div>
+                <div class="form-field">
+                  <label for="invShopEmail">Email / Website</label>
+                  <input type="text" id="invShopEmail" value="support@repairroot.com.bd" />
+                </div>
+              </div>
+            </div>
+
+            <div class="inv-card">
+              <div class="inv-card-head">
+                <h3>2. Invoice &amp; Customer Info</h3>
+              </div>
+              <div class="form-row three-col">
+                <div class="form-field">
+                  <label for="invNumber">Invoice No.</label>
+                  <input type="text" id="invNumber" />
+                </div>
+                <div class="form-field">
+                  <label for="invDate">Date</label>
+                  <input type="date" id="invDate" />
+                </div>
+                <div class="form-field">
+                  <label for="invStatus">Status</label>
+                  <select id="invStatus">
+                    <option value="PAID">PAID</option>
+                    <option value="CASH ON DELIVERY">CASH ON DELIVERY</option>
+                    <option value="PARTIAL">PARTIAL ADVANCE</option>
+                    <option value="UNPAID">UNPAID / DUE</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invCustName">Customer Name *</label>
+                  <input type="text" id="invCustName" placeholder="e.g. Md. Rakibul Hasan" />
+                </div>
+                <div class="form-field">
+                  <label for="invCustPhone">Customer Phone *</label>
+                  <input type="text" id="invCustPhone" placeholder="e.g. 017XX-XXXXXX" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invCustAddress">Customer Address</label>
+                  <input type="text" id="invCustAddress" placeholder="e.g. Mirpur-10, Dhaka" />
+                </div>
+                <div class="form-field">
+                  <label for="invDeviceModel">Device / Model / Serial</label>
+                  <input type="text" id="invDeviceModel" placeholder="e.g. Dell Latitude 5420 / SN: 8XJ2..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="inv-card">
+              <div class="inv-card-head">
+                <h3>3. Add Products &amp; Service Items</h3>
+              </div>
+
+              <!-- Quick Pick or Add Custom Item -->
+              <div class="quick-add-item-bar">
+                <select id="invCatalogPicker" aria-label="Quick add preset item">
+                  <option value="">-- Quick Add Item --</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" id="invAddSelectedBtn">+ Add Preset</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="invAddCustomRowBtn">+ Add Item / Service</button>
+              </div>
+
+              <!-- Editable Line Items -->
+              <div class="inv-lines-list" id="invLinesList">
+                <!-- Rendered dynamically -->
+              </div>
+
+              <!-- Adjustments & Payment -->
+              <div class="form-row three-col" style="margin-top: 0.9rem;">
+                <div class="form-field">
+                  <label for="invDiscount">Discount (৳)</label>
+                  <input type="number" id="invDiscount" min="0" step="10" value="0" />
+                </div>
+                <div class="form-field">
+                  <label for="invDelivery">Delivery Charge (৳)</label>
+                  <input type="number" id="invDelivery" min="0" step="10" value="60" />
+                </div>
+                <div class="form-field">
+                  <label for="invPaidAmount">Paid / Advance (৳)</label>
+                  <input type="number" id="invPaidAmount" min="0" step="10" value="0" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="invPayMethod">Payment Method</label>
+                  <select id="invPayMethod">
+                    <option value="Cash">Cash</option>
+                    <option value="bKash">bKash</option>
+                    <option value="Nagad">Nagad</option>
+                    <option value="Bank / Card">Bank / Card</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="invNotes">Warranty Terms / Note</label>
+                  <input type="text" id="invNotes" value="Warranty void if burnt, liquid damaged, physically broken, or sticker removed." />
+                </div>
+              </div>
+
+              <div class="inv-save-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="invSaveHistoryBtn">Save to Invoice History</button>
+                <button type="button" class="btn btn-excel btn-sm" id="invExportAllExcelBtn" title="Export all saved invoices to Excel">Export All (Excel)</button>
+                <div class="saved-invoices-wrap">
+                  <select id="invHistorySelect" aria-label="Load saved invoice">
+                    <option value="">Load Saved Invoice (0)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Printable A4 Invoice Preview -->
+          <div class="invoice-preview-column">
+            <div class="invoice-paper" id="printableInvoice">
+              <!-- Populated live by js/invoice.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print" style="padding: 1.1rem 0;">
+    <div class="container footer-bottom" style="border-top: none; padding-top: 0;">
+      <span>&copy; 2026 RepairRoot Technology — Invoice &amp; Billing Studio</span>
+      <span>A4 Print • PDF • Offline Excel (.xlsx) Export</span>
+    </div>
+  </footer>
+
+  <!-- Private Lock Screen Overlay -->
+  <div class="rr-lock-overlay no-print" id="rrLockOverlay">
+    <div class="rr-lock-card">
+      <div class="rr-lock-badge">RepairRoot Technology</div>
+      <h2>Private Invoice Studio</h2>
+      <p>Enter your password or PIN to access the invoice maker.</p>
+      <form id="rrLockForm" autocomplete="off">
+        <input
+          type="password"
+          id="rrLockInput"
+          placeholder="Enter Password / PIN"
+          aria-label="Password or PIN"
+          required
+        />
+        <button type="submit" class="btn btn-primary btn-full">Unlock Studio</button>
+      </form>
+      <p class="rr-lock-error" id="rrLockError" hidden>Incorrect password / PIN. Please try again.</p>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/lock.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/excel-export.js"></script>
+  <script src="js/invoice.js"></script>
+</body>
+</html>

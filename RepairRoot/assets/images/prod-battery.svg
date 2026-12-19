@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="pack" x1="110" y1="115" x2="530" y2="325" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="440" fill="url(#bg)"/>
+  <ellipse cx="320" cy="348" rx="225" ry="18" fill="#94A3B8" opacity="0.28"/>
+  <g filter="url(#shadow)">
+    <!-- Mounting ears -->
+    <rect x="108" y="138" width="22" height="28" rx="4" fill="#1E293B"/>
+    <circle cx="118" cy="152" r="4" fill="#CBD5E1"/>
+    <rect x="510" y="138" width="22" height="28" rx="4" fill="#1E293B"/>
+    <circle cx="522" cy="152" r="4" fill="#CBD5E1"/>
+    <rect x="295" y="308" width="50" height="16" rx="3" fill="#1E293B"/>
+    <circle cx="320" cy="316" r="3.5" fill="#CBD5E1"/>
+
+    <!-- Main 4-cell Li-Ion housing -->
+    <rect x="122" y="120" width="396" height="192" rx="10" fill="url(#pack)" stroke="#334155" stroke-width="2"/>
+    <!-- Cell contour ribs -->
+    <rect x="136" y="136" width="84" height="160" rx="5" fill="#0F172A" stroke="#334155" stroke-opacity="0.7"/>
+    <rect x="230" y="136" width="84" height="160" rx="5" fill="#0F172A" stroke="#334155" stroke-opacity="0.7"/>
+    <rect x="326" y="136" width="84" height="160" rx="5" fill="#0F172A" stroke="#334155" stroke-opacity="0.7"/>
+    <rect x="420" y="136" width="84" height="160" rx="5" fill="#0F172A" stroke="#334155" stroke-opacity="0.7"/>
+
+    <!-- Technical label sticker -->
+    <rect x="212" y="158" width="216" height="116" rx="6" fill="#F8FAFC" opacity="0.96"/>
+    <rect x="212" y="158" width="216" height="26" rx="6" fill="#0284C7"/>
+    <text x="226" y="176" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">OEM LI-ION BATTERY PACK</text>
+    <text x="226" y="204" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#0F172A">15.2V  68Wh  4250mAh</text>
+    <text x="226" y="224" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#475569">4-Cell Smart BMS • Zero Cycle</text>
+    <rect x="226" y="238" width="64" height="22" rx="4" fill="#10B981" fill-opacity="0.14"/>
+    <text x="236" y="253" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#047857">CE / UL</text>
+    <rect x="298" y="238" width="116" height="22" rx="4" fill="#E2E8F0"/>
+    <text x="308" y="253" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#334155">GRADE-A CELLS</text>
+
+    <!-- Connector cable & plug -->
+    <path d="M385 120 C385 92, 425 88, 455 96" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+    <path d="M385 120 C385 92, 425 88, 455 96" stroke="#EF4444" stroke-width="2" stroke-linecap="round" transform="translate(0,-2)"/>
+    <path d="M385 120 C385 92, 425 88, 455 96" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" transform="translate(0,2)"/>
+    <rect x="450" y="84" width="38" height="22" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <line x1="458" y1="88" x2="458" y2="102" stroke="#F59E0B" stroke-width="2"/>
+    <line x1="464" y1="88" x2="464" y2="102" stroke="#F59E0B" stroke-width="2"/>
+    <line x1="470" y1="88" x2="470" y2="102" stroke="#F59E0B" stroke-width="2"/>
+    <line x1="476" y1="88" x2="476" y2="102" stroke="#F59E0B" stroke-width="2"/>
+  </g>
+</svg>

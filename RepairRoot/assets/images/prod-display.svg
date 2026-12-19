@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="130" y1="70" x2="510" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="45%" stop-color="#0369A1"/>
+      <stop offset="80%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="440" fill="url(#bg)"/>
+  <ellipse cx="320" cy="364" rx="215" ry="16" fill="#94A3B8" opacity="0.28"/>
+  <g filter="url(#shadow)">
+    <!-- Ultra-thin metal bezel frame -->
+    <rect x="116" y="72" width="408" height="256" rx="6" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+    <!-- Active IPS LCD surface -->
+    <rect x="124" y="80" width="392" height="232" rx="3" fill="url(#panel)"/>
+    <!-- Crisp geometric color gamut showcase -->
+    <polygon points="124,312 310,140 516,260 516,312" fill="#0F172A" opacity="0.25"/>
+    <circle cx="410" cy="155" r="54" fill="#FFFFFF" opacity="0.14"/>
+    <circle cx="240" cy="215" r="76" fill="#22D3EE" opacity="0.18"/>
+    <!-- Spec badge overlay -->
+    <rect x="148" y="104" width="176" height="30" rx="5" fill="#0F172A" fill-opacity="0.72" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="162" y="124" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#F8FAFC">IPS • 100% sRGB • eDP</text>
+    <!-- Bottom PCB driver bar -->
+    <rect x="132" y="316" width="376" height="10" rx="2" fill="#1E293B"/>
+    <!-- 40-pin / 30-pin eDP connector ribbon -->
+    <rect x="380" y="328" width="54" height="30" rx="3" fill="#B45309"/>
+    <rect x="386" y="346" width="42" height="12" rx="2" fill="#F8FAFC" stroke="#64748B"/>
+    <line x1="391" y1="349" x2="391" y2="355" stroke="#F59E0B" stroke-width="1.8"/>
+    <line x1="397" y1="349" x2="397" y2="355" stroke="#F59E0B" stroke-width="1.8"/>
+    <line x1="403" y1="349" x2="403" y2="355" stroke="#F59E0B" stroke-width="1.8"/>
+    <line x1="409" y1="349" x2="409" y2="355" stroke="#F59E0B" stroke-width="1.8"/>
+    <line x1="415" y1="349" x2="415" y2="355" stroke="#F59E0B" stroke-width="1.8"/>
+    <line x1="421" y1="349" x2="421" y2="355" stroke="#F59E0B" stroke-width="1.8"/>
+  </g>
+</svg>
